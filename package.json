@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "postinstall": "ln -sfn node_modules/govuk-frontend govuk-frontend",
     "dev": "govuk-prototype-kit dev",
     "serve": "govuk-prototype-kit serve",
     "start": "govuk-prototype-kit start"
@@ -8,16 +9,15 @@
     "node": "^24.22.1"
   },
   "dependencies": {
-    "@govuk-prototype-kit/common-templates": "2.0.1",
-    "@ministryofjustice/frontend": "^8.0.1",
-    "@x-govuk/govuk-prototype-components": "^5.0.1",
-    "@x-govuk/govuk-prototype-filters": "2.0.0",
+    "@govuk-prototype-kit/common-templates": "^3.0.1",
+    "@ministryofjustice/frontend": "^12.0.1",
+    "@x-govuk/govuk-prototype-components": "^6.0.0",
+    "@x-govuk/govuk-prototype-filters": "2.2.1",
     "accessible-autocomplete": "^3.0.1",
-    "choices.js": "^11.2.3",
-    "govuk-frontend": "^5.11.1",
-    "govuk-notifications": "^1.0.10",
-    "govuk-prototype-kit": "13.18.0",
+    "choices.js": "^11.2.4",
+    "govuk-frontend": "^6.3.0",
+    "govuk-prototype-kit": "^14.0.5",
     "moment": "^2.30.1",
-    "radio-button-redirect": "^1.2.0"
+    "radio-button-redirect": "^1.2.1"
   }
 }
