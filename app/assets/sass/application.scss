@@ -534,7 +534,7 @@ $govuk-new-typography-scale: true;
 // Access grant funding - Service navigation
 
 .app-grant-navigation {
-  background-color: #f4f8fb;
+  background-color: var(--govuk-surface-background-colour, #f4f8fb);
   border-bottom: 1px solid #1d70b8;
 }
 
@@ -595,10 +595,6 @@ $govuk-new-typography-scale: true;
   color: govuk.govuk-functional-colour("link");
 }
 
-.app-grant-navigation .govuk-service-navigation__item--active {
-  border-bottom: 3px solid #1d70b8;
-}
-
 // Change organisation and Change grant links
 
 .app-grant-navigation__change-link {
@@ -653,4 +649,97 @@ $govuk-new-typography-scale: true;
 
 .govuk-footer.app-grant-footer {
   border-top: 1px solid #1d70b8;
+}
+
+// Deliver grant funding - Header links
+
+.app-header-links {
+  position: absolute;
+  right: max(15px, calc((100% - 960px) / 2));
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  .app-header-sign-out {
+    position: static;
+    right: auto;
+    top: auto;
+    transform: none;
+    white-space: nowrap;
+  }
+}
+
+// Deliver grant funding - Service navigation
+
+.app-deliver-grant-navigation .govuk-service-navigation {
+  margin-left: 0;
+}
+
+// Deliver grant funding - Mobile header links
+
+@media (max-width: 640px) {
+
+  .app-header-container:has(.app-header-links) {
+    background-color: govuk.govuk-colour("black");
+  }
+
+  .app-header-links {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 10px 15px;
+    box-sizing: border-box;
+  }
+
+  .app-header-links .app-header-sign-out {
+    position: static;
+    padding: 0;
+    transform: none;
+  }
+
+}
+
+// Access and Deliver grant funding - Mobile Menu alignment
+
+@media (max-width: 640px) {
+  .app-grant-navigation .govuk-service-navigation__toggle {
+    margin-left: 0;
+  }
+}
+
+// Access grant funding - Navigation alignment
+
+.app-grant-navigation:not(.app-deliver-grant-navigation)
+  .govuk-service-navigation > .govuk-width-container {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+// Deliver grant funding - Mobile navigation alignment
+
+@media (max-width: 640px) {
+  .app-deliver-grant-navigation
+    .govuk-service-navigation > .govuk-width-container {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+// Deliver grant funding - Navigation alignment
+
+.app-deliver-grant-navigation
+  .govuk-service-navigation > .govuk-width-container {
+  margin-left: 0;
+  margin-right: 0;
 }
