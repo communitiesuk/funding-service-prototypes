@@ -15,23 +15,14 @@
   {{ pageTitle | default("Deliver grant funding") }}
 {% endblock %}
 
-
-{% block headIcons %}
-  {{ super() }}
-{% endblock %}
-
-{% block head %}
-  {{ super() }}
-{% endblock %}
-
 {% block bodyStart %}
 {% if showCookieBanner %}
   <form action="/form-handler" method="post" novalidate>
     {{ govukCookieBanner({
-      ariaLabel: "Cookies on Access grant funding",
+      ariaLabel: "Cookies on Deliver grant funding",
       messages: [
         {
-          headingText: "Cookies on Access grant funding",
+          headingText: "Cookies on Deliver grant funding",
           html: '<p class="govuk-body">We use some essential cookies to make this service work.</p>
             <p class="govuk-body">We’d also like to use analytics cookies so we can understand how you use the service and make improvements.</p>',
           actions: [
@@ -73,7 +64,7 @@
       src="/public/images/mhclg-crest-white.png"
       alt=""
       class="app-header-crest">
-    <span>Access grant funding</span>
+    <span>Deliver grant funding</span>
   {% endset %}
 
   <div class="app-header-container">
@@ -83,9 +74,20 @@
       logoHtml: logoContent
     }) }}
 
-    <a href="/sign-out" class="app-header-sign-out">
-      Sign out
-    </a>
+   <div class="app-header-links">
+
+  {% if showAdminPanel %}
+  <a href="{{ adminPanelUrl | default('#') }}"
+     class="app-header-sign-out">
+    Admin panel
+  </a>
+  {% endif %}
+
+  <a href="#" class="app-header-sign-out">
+    Sign out
+  </a>
+
+</div>
 
   </div>
 
@@ -95,59 +97,57 @@
 
   {% if showServiceNavigation %}
 
-    <div class="app-grant-navigation">
+<div class="app-grant-navigation app-deliver-grant-navigation">
 
-      {# Line 1: Organisation #}
+      {# Line 1: Grant name #}
 
-      <div class="app-grant-navigation__organisation govuk-width-container">
+<div class="app-grant-navigation__organisation govuk-width-container">
 
-        <span class="app-grant-navigation__name">
-          {{ organisationName | default("Organisation name") }}
-        </span>
+  <span class="app-grant-navigation__name">
+    {{ grantName | default("Grant name") }}
+  </span>
 
-        {% if showChangeOrganisation %}
-          <a class="govuk-link app-grant-navigation__change-link"
-             href="{{ changeOrganisationUrl | default('#') }}">
-            Change organisation
-          </a>
-        {% endif %}
+  {% if showChangeGrant %}
+  <a class="govuk-link app-grant-navigation__change-link"
+     href="{{ changeGrantUrl | default('#') }}">
+    Change grant
+  </a>
+  {% endif %}
 
-      </div>
-
-      {# Line 2: Grant and navigation #}
-
-        <div class="app-grant-navigation__grant govuk-width-container">
-        <div class="app-grant-navigation__grant-name">
-          {{ grantName | default("Grant name") }}
-        </div>
+</div>
 
 
-        {{ govukServiceNavigation({
-          navigation: [
-            {
-              href: formsUrl | default('#'),
-              text: "Forms",
-              active: activeNavigation == "forms"
-            },
-            {
-              href: teamsUrl | default('#'),
-              text: "Teams",
-              active: activeNavigation == "teams"
-            }
-          ]
-        }) }}
+      {# Line 2: Service navigation #}
 
-        {% if showChangeGrant %}
-          <a class="govuk-link app-grant-navigation__change-link"
-             href="{{ changeGrantUrl | default('#') }}">
-            Change grant
-          </a>
-        {% endif %}
+<div class="app-grant-navigation__grant govuk-width-container">
+  
+  {{ govukServiceNavigation({
+    navigation: [
+      {
+        href: grantDetailsUrl | default('#'),
+        text: "Grant details",
+        active: activeNavigation == "grant-details"
+      },
+      {
+        href: preAwardUrl | default('#'),
+        text: "Pre-award",
+        active: activeNavigation == "pre-award"
+      },
+      {
+        href: reportsUrl | default('#'),
+        text: "Reports",
+        active: activeNavigation == "reports"
+      },
+      {
+        href: teamUrl | default('#'),
+        text: "Team",
+        active: activeNavigation == "team"
+      }
+    ]
+  }) }}
 
-      </div>
-
+</div>
     </div>
-
   {% endif %}
 
 {% endblock %}
@@ -185,33 +185,21 @@
   {{ govukFooter({
     classes: "app-grant-footer",
 
-    meta: {
-      items: [
-        {
-          href: "/accessibility-statement",
-          text: "Accessibility statement"
-        },
-        {
-          href: "/cookies",
-          text: "Cookies"
-        },
-        {
-          href: "/privacy",
-          text: "Privacy"
-        },
-        {
-          href: "/contact-us",
-          text: "Contact us"
-        }
-      ]
+   meta: {
+  items: [
+    {
+      href: latestUpdatesUrl | default('#'),
+      text: "Latest updates"
     },
+    {
+      href: contactUsUrl | default('#'),
+      text: "Contact us"
+    }
+  ]
+},
 
     contentLicence: null
 
   }) }}
 
-{% endblock %}
-
-{% block bodyEnd %}
-  {{ super() }}
 {% endblock %}

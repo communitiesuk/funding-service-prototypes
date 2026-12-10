@@ -16,14 +16,6 @@
 {% endblock %}
 
 
-{% block headIcons %}
-  {{ super() }}
-{% endblock %}
-
-{% block head %}
-  {{ super() }}
-{% endblock %}
-
 {% block bodyStart %}
 {% if showCookieBanner %}
   <form action="/form-handler" method="post" novalidate>
@@ -83,7 +75,7 @@
       logoHtml: logoContent
     }) }}
 
-    <a href="/sign-out" class="app-header-sign-out">
+    <a href="#" class="app-header-sign-out">
       Sign out
     </a>
 
@@ -106,10 +98,10 @@
         </span>
 
         {% if showChangeOrganisation %}
-          <a class="govuk-link app-grant-navigation__change-link"
-             href="{{ changeOrganisationUrl | default('#') }}">
-            Change organisation
-          </a>
+         <a class="govuk-link app-grant-navigation__change-link"
+ href="{{ changeOrganisationUrl | default('#') }}">
+ Change organisation
+</a>
         {% endif %}
 
       </div>
@@ -139,9 +131,9 @@
 
         {% if showChangeGrant %}
           <a class="govuk-link app-grant-navigation__change-link"
-             href="{{ changeGrantUrl | default('#') }}">
-            Change grant
-          </a>
+ href="{{ changeGrantUrl | default('#') }}">
+ Change grant
+</a>
         {% endif %}
 
       </div>
@@ -188,19 +180,19 @@
     meta: {
       items: [
         {
-          href: "/accessibility-statement",
+          href: "#",
           text: "Accessibility statement"
         },
         {
-          href: "/cookies",
+          href: "#",
           text: "Cookies"
         },
         {
-          href: "/privacy",
+          href: "#",
           text: "Privacy"
         },
         {
-          href: "/contact-us",
+          href: "#",
           text: "Contact us"
         }
       ]
@@ -212,6 +204,3 @@
 
 {% endblock %}
 
-{% block bodyEnd %}
-  {{ super() }}
-{% endblock %}
