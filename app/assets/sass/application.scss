@@ -481,3 +481,176 @@ $govuk-new-typography-scale: true;
   height: 50px;
   line-height: 50px;
 }
+
+// Access grant funding - Generic header
+
+.app-header-container {
+  position: relative;
+}
+
+.app-header-crest {
+  width: 40px;
+  height: auto;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.app-header-sign-out:link,
+.app-header-sign-out:visited {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.app-header-sign-out {
+  position: absolute;
+  right: max(15px, calc((100% - 960px) / 2));
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: bold;
+}
+
+.app-header-sign-out:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.1578em;
+}
+
+.app-header-sign-out:focus {
+  color: #0b0c0c;
+  background-color: #ffdd00;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .app-header-sign-out {
+    position: static;
+    display: block;
+    transform: none;
+    padding: 10px 15px;
+  }
+}
+
+// Access grant funding - Service navigation
+
+.app-grant-navigation {
+  background-color: #f4f8fb;
+  border-bottom: 1px solid #1d70b8;
+}
+
+// Line 1: Organisation
+
+.app-grant-navigation__organisation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 15px;
+  padding-bottom: 5px;
+}
+
+.app-grant-navigation__name,
+.app-grant-navigation__grant-name {
+  font-family: "GDS Transport", arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.31579;
+  font-weight: 700;
+  color: #0b0c0c;
+}
+
+// Line 2: Grant and navigation
+
+.app-grant-navigation__grant {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.app-grant-navigation__grant-name {
+  flex-shrink: 0;
+}
+
+// Forms and Teams navigation
+
+.app-grant-navigation .govuk-service-navigation {
+  background: transparent;
+  border: none;
+  flex: 0 1 auto;
+  margin-left: 30px;
+  margin-right: auto;
+}
+
+.app-grant-navigation .govuk-service-navigation__container {
+  margin: 0;
+  float: none;
+}
+
+.app-grant-navigation .govuk-service-navigation__item {
+  margin: 0 20px 0 0;
+}
+
+.app-grant-navigation .govuk-service-navigation__link {
+  color: govuk.govuk-functional-colour("link");
+}
+
+.app-grant-navigation .govuk-service-navigation__item--active {
+  border-bottom: 3px solid #1d70b8;
+}
+
+// Change organisation and Change grant links
+
+.app-grant-navigation__change-link {
+  font-family: "GDS Transport", arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.31579;
+  color: govuk.govuk-functional-colour("link");
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.app-grant-navigation__change-link:visited {
+  color: govuk.govuk-functional-colour("link-visited");
+}
+
+// Responsive layout
+
+@media (max-width: 640px) {
+
+  .app-grant-navigation__organisation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .app-grant-navigation__grant {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.app-grant-navigation .govuk-service-navigation {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  flex: none;
+}
+
+.app-grant-navigation .govuk-service-navigation__container {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  justify-content: flex-start;
+}
+
+}
+
+// Access grant funding - Footer
+
+.govuk-footer.app-grant-footer {
+  border-top: 1px solid #1d70b8;
+}
