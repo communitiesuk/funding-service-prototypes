@@ -1,0 +1,217 @@
+{% extends "govuk-prototype-kit/layouts/govuk-branded.html" %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{# Example that changes every setting in the template #}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/cookie-banner/macro.njk" import govukCookieBanner %}
+{% from "govuk/components/skip-link/macro.njk" import govukSkipLink %}
+{% from "govuk/components/generic-header/macro.njk" import govukGenericHeader %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+
+{% block pageTitle %}
+  {{ pageTitle | default("Deliver grant funding") }}
+{% endblock %}
+
+
+{% block headIcons %}
+  {{ super() }}
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+{% endblock %}
+
+{% block bodyStart %}
+{% if showCookieBanner %}
+  <form action="/form-handler" method="post" novalidate>
+    {{ govukCookieBanner({
+      ariaLabel: "Cookies on Access grant funding",
+      messages: [
+        {
+          headingText: "Cookies on Access grant funding",
+          html: '<p class="govuk-body">We use some essential cookies to make this service work.</p>
+            <p class="govuk-body">We’d also like to use analytics cookies so we can understand how you use the service and make improvements.</p>',
+          actions: [
+            {
+              text: "Accept analytics cookies",
+              type: "submit",
+              name: "cookies[analytics]",
+              value: "yes"
+            },
+            {
+              text: "Reject analytics cookies",
+              type: "submit",
+              name: "cookies[analytics]",
+              value: "no"
+            },
+            {
+              text: "View cookies",
+              href: "#"
+            }
+          ]
+        }
+      ]
+    }) }}
+  </form>
+  {% endif %}
+{% endblock %}
+
+{% block govukSkipLink %}
+  {{ govukSkipLink({
+    href: "#main-content",
+    text: "Skip to main content"
+  }) }}
+{% endblock %}
+
+{% block govukHeader %}
+
+  {% set logoContent %}
+    <img
+      src="/public/images/mhclg-crest-white.png"
+      alt=""
+      class="app-header-crest">
+    <span>Access grant funding</span>
+  {% endset %}
+
+  <div class="app-header-container">
+
+    {{ govukGenericHeader({
+      url: "/",
+      logoHtml: logoContent
+    }) }}
+
+    <a href="/sign-out" class="app-header-sign-out">
+      Sign out
+    </a>
+
+  </div>
+
+{% endblock %}
+
+{% block govukServiceNavigation %}
+
+  {% if showServiceNavigation %}
+
+    <div class="app-grant-navigation">
+
+      {# Line 1: Organisation #}
+
+      <div class="app-grant-navigation__organisation govuk-width-container">
+
+        <span class="app-grant-navigation__name">
+          {{ organisationName | default("Organisation name") }}
+        </span>
+
+        {% if showChangeOrganisation %}
+          <a class="govuk-link app-grant-navigation__change-link"
+             href="{{ changeOrganisationUrl | default('#') }}">
+            Change organisation
+          </a>
+        {% endif %}
+
+      </div>
+
+      {# Line 2: Grant and navigation #}
+
+        <div class="app-grant-navigation__grant govuk-width-container">
+        <div class="app-grant-navigation__grant-name">
+          {{ grantName | default("Grant name") }}
+        </div>
+
+
+        {{ govukServiceNavigation({
+          navigation: [
+            {
+              href: formsUrl | default('#'),
+              text: "Forms",
+              active: activeNavigation == "forms"
+            },
+            {
+              href: teamsUrl | default('#'),
+              text: "Teams",
+              active: activeNavigation == "teams"
+            }
+          ]
+        }) }}
+
+        {% if showChangeGrant %}
+          <a class="govuk-link app-grant-navigation__change-link"
+             href="{{ changeGrantUrl | default('#') }}">
+            Change grant
+          </a>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  {% endif %}
+
+{% endblock %}
+
+{% block headerEnd %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype",
+      classes: "govuk-tag--blue"
+    },
+    text: "This is a prototype. It is not a real service."
+  }) }}
+{% endblock %}
+
+{% block containerStart %}
+
+  {% if showBackLink %}
+    {{ govukBackLink({
+      href: backLinkUrl | default('#'),
+      text: "Back"
+    }) }}
+  {% endif %}
+
+{% endblock %}
+
+{% block main %}
+  {{ super() }}
+{% endblock %}
+
+{% block content %}
+{% endblock %}
+
+{% block govukFooter %}
+
+  {{ govukFooter({
+    classes: "app-grant-footer",
+
+    meta: {
+      items: [
+        {
+          href: "/accessibility-statement",
+          text: "Accessibility statement"
+        },
+        {
+          href: "/cookies",
+          text: "Cookies"
+        },
+        {
+          href: "/privacy",
+          text: "Privacy"
+        },
+        {
+          href: "/contact-us",
+          text: "Contact us"
+        }
+      ]
+    },
+
+    contentLicence: null
+
+  }) }}
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+{% endblock %}
